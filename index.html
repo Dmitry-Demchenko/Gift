@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С годовщиной!</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f8c8d8;--rose:#c95f82;--blue:#cfe6f7;--white:#fff;--ink:#4d4260}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:var(--blue);min-height:100vh;text-align:center;line-height:1.6;overflow-x:hidden}
+h1,h2,.cap{font-family:Caveat,cursive}
+h1{font-size:clamp(3rem,11vw,6rem);line-height:1.1;color:var(--rose)}
+h2{font-size:2.4rem;margin-bottom:24px}
+section{padding:48px 16px;max-width:900px;margin:auto}
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.btn{background:var(--rose);color:#fff;border:0;border-radius:40px;padding:14px 32px;font-weight:600}
+#content{display:none}
+#pass{font:inherit;text-align:center;border:2px solid var(--pink);border-radius:40px;padding:12px 20px;width:min(280px,100%)}
+#days{font-family:Caveat,cursive;font-size:5rem;color:var(--rose);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.card{background:none;border:0;color:inherit;perspective:900px;height:300px;transform:rotate(-3deg)}
+.card:nth-child(even){transform:rotate(3deg)}
+.inner{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:#fff;padding:12px;box-shadow:0 8px 20px #8a6a9030;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.photo{flex:1;min-height:0;background:linear-gradient(135deg,var(--pink),var(--blue));display:flex;align-items:center;justify-content:center;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{display:block;font-size:1.6rem;padding-top:6px}
+.back{transform:rotateY(180deg);justify-content:center;align-items:center;font-family:Caveat,cursive;font-size:1.8rem;padding:24px}
+#letter{display:none;background:#fff;border-radius:8px;padding:32px 24px;margin-top:24px;font-size:1.1rem;box-shadow:0 8px 20px #8a6a9030}
+.heart{position:fixed;top:-40px;z-index:3;pointer-events:none;color:var(--rose);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}.heart{display:none}}
+#content{position:fixed;inset:0;flex-direction:column;padding:16px;gap:12px;transition:background .5s;background:var(--blue)}
+#bars{display:flex;gap:4px}
+#bars i{flex:1;height:5px;border-radius:5px;background:#4d426030;overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:var(--ink)}
+#bars i.done b{width:100%}
+#bars i.now b{animation:fill 7s linear forwards}
+@keyframes fill{to{width:100%}}
+#slide{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+#slide>*{flex-shrink:0;max-width:600px}
+#slide>:first-child{margin-top:auto}
+#slide>:last-child{margin-bottom:auto}
+#slide h2{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.1;margin:0}
+.big{font:700 clamp(6rem,35vw,12rem)/1 Caveat,cursive;color:var(--rose)}
+.since{font-size:1.15rem;opacity:.75}
+#slide ol{text-align:left;font-size:1.3rem;padding-left:28px}
+nav{display:flex;justify-content:center;gap:12px}
+.btn:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){#bars i.now b{animation:none;width:100%}}
+.emoji{background:none;border:0;font-size:5rem;line-height:1.2;touch-action:manipulation}
+.pic{position:relative;width:min(100%,360px);height:min(48vh,420px);border:10px solid #fff;background:linear-gradient(135deg,var(--pink),var(--blue));overflow:hidden;transition:filter .6s;touch-action:manipulation;user-select:none}
+.pic img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pic.trip img{filter:blur(12px) brightness(2.4) saturate(.2);transform:scale(1.08);transition:filter .9s ease-out,transform .9s ease-out}
+.pic.trip.revealed img{filter:none;transform:none}
+.pic .veil{position:absolute;inset:0;z-index:2;background:#fff;pointer-events:none;transition:opacity .9s ease-out}
+.pic.trip.revealed .veil{opacity:0}
+.blur{filter:blur(18px)}
+.dark{filter:brightness(.25)}
+.act{user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.no{transition:translate .2s}
+input[type=range]{width:min(280px,100%);accent-color:var(--rose)}
+.loot{background:linear-gradient(135deg,#ffe08a,#fff6d5,#f5b942);color:#5a3d00;padding:14px;border-radius:18px;font:700 1.2rem Nunito,sans-serif;animation:glow 1.5s ease-in-out infinite alternate}
+.loot .pic{width:min(70vw,300px);height:min(40vh,340px);border-width:6px;margin:10px auto}
+.loot span{font:700 2rem Caveat,cursive}
+@keyframes glow{from{box-shadow:0 0 15px #f5b942}to{box-shadow:0 0 50px 12px #f5b942}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <h1 id="title"></h1>
+  <p>У меня для тебя кое-что есть</p>
+  <label for="pass">Наша секретная фраза</label>
+  <input id="pass" type="password" autocomplete="off">
+  <button class="btn" id="open">Открыть подарок 💝</button>
+  <p id="error" role="alert"></p>
+</section>
+
+<main id="content">
+  <div id="bars"></div>
+  <div id="slide" aria-live="polite"></div>
+  <nav><button class="btn" id="prev">Назад</button><button class="btn" id="next">Дальше</button></nav>
+</main>
+
+<script>
+/* ===== ИЗМЕНИТЕ ЗДЕСЬ ===== */
+// фото и тексты лежат в зашифрованном gift.enc
+let LETTER = "", BEST = "";
+const TOP = [], PHOTOS = [];
+const $ = id => document.getElementById(id);
+$("title").textContent = "Для тебя";
+
+const START_FALLBACK = "2025-12-27";
+const MONTHS_RU = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+let START = parseStart(START_FALLBACK), SINCE = START.label;
+let days = 0, current = 0;
+const q = sel => $("slide").querySelector(sel);
+
+function parseStart(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return { y, m, d, label: `с ${d} ${MONTHS_RU[m - 1]} ${y}` };
+}
+function calcDays() {
+  const now = new Date();
+  return Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(START.y, START.m - 1, START.d)) / 864e5));
+}
+const h2 = t => `<h2>${t}</h2>`;
+const btn = t => `<button class="btn act">${t}</button>`;
+function photo(n, extra, reveal) {
+  const [src, cap] = PHOTOS[n];
+  return h2(cap) + `<div class="pic${reveal ? " trip" : ""}"><img src="${src}" alt="${cap}" onerror="this.remove()">${reveal ? '<div class="veil"></div>' : ""}</div>` + extra;
+}
+const out = t => q(".out").textContent = t;
+const OUT = `<p class="out" role="status"></p>`;
+
+// каждый слайд: [разметка, действие]
+const SLIDES = [
+  [() => h2("Наши итоги года") + `<button class="emoji act" aria-label="Открыть">🎁</button>` + OUT,
+   () => q(".act").onclick = () => { q(".act").textContent = "🎉"; out("Поехали! Жми «Дальше»"); hearts(20); }],
+  [() => h2("Мы вместе уже") + `<div class="big">?</div>` + `<p class="since">${SINCE}</p>` + btn("Посчитать дни"),
+   () => q(".act").onclick = () => { days = calcDays(); let n = 0; const step = Math.max(1, Math.ceil(days / 60)); const t = setInterval(() => {
+     n = Math.min(days, n + step); q(".big") && (q(".big").textContent = n);
+     if (n >= days) clearInterval(t); }, 25); }],
+  [() => h2("Нажимай на сердце") + `<button class="emoji act" aria-label="Сердце">💗</button>` + OUT,
+   () => { let n = 0; q(".act").onclick = () => { n++; q(".act").style.fontSize = Math.min(5 + n * .4, 11) + "rem";
+     const tilt = (n % 2 ? 1 : -1) * 14;
+     q(".act").animate([
+       {transform:"translateY(0) scale(1,1)"},
+       {transform:"translateY(8px) scale(1.3,.7)", offset:.12},
+       {transform:`translateY(-45px) scale(.85,1.2) rotate(${tilt}deg)`, offset:.38},
+       {transform:"translateY(0) scale(1.2,.8)", offset:.6},
+       {transform:`translateY(-12px) scale(.95,1.06) rotate(${-tilt / 3}deg)`, offset:.78},
+       {transform:"translateY(0) scale(1,1)"}
+     ], {duration:650, easing:"ease-out"});
+     out(n < 15 ? `${n} из 15` : "Оно переполнено любовью!"); if (n === 15) hearts(40); }; }],
+  [() => photo(0, `<p>Нажми на фото, чтобы вспомнить</p>`),
+   () => { q(".pic").classList.add("blur"); q(".pic").onclick = () => q(".pic").classList.remove("blur"); }],
+  [() => photo(1, `<p>Потяни ползунок</p><input type="range" min="0" max="100" value="0" aria-label="Проявить фото">`),
+   () => { q(".pic").style.filter = "grayscale(1)"; q("input").oninput = e => q(".pic").style.filter = `grayscale(${1 - e.target.value / 100})`; }],
+  [() => photo(2, btn("Встряхнуть") + OUT, true),
+   () => q(".act").onclick = () => {
+     const pic = q(".pic");
+     pic.classList.add("revealed");
+     pic.animate([
+       {transform:"translate(0,0) rotate(0deg)"},
+       {transform:"translate(-10px,5px) rotate(-7deg)"},
+       {transform:"translate(10px,-5px) rotate(7deg)"},
+       {transform:"translate(-8px,3px) rotate(-5deg)"},
+       {transform:"translate(8px,-3px) rotate(5deg)"},
+       {transform:"translate(0,0) rotate(0deg)"}
+     ], {duration:450, iterations:2});
+     out(PHOTOS[2][2]);
+   }],
+  [() => photo(3, `<p>Дважды нажми на фото</p>`),
+   () => q(".pic").ondblclick = () => hearts(25)],
+  [() => photo(4, btn("Выключить свет") + OUT),
+   () => q(".act").onclick = () => {
+     const dark = q(".pic").classList.toggle("dark");
+     q(".act").textContent = dark ? "Включить свет" : "Выключить свет";
+     out(PHOTOS[4][2]);
+   }],
+  [() => photo(5, `<p>Удерживай кнопку</p>` + btn("Обнять 🤗") + OUT),
+   () => { let t; const stop = () => clearTimeout(t);
+     q(".act").onpointerdown = () => t = setTimeout(() => { out(PHOTOS[5][2]); hearts(30); }, 1000);
+     q(".act").onpointerup = q(".act").onpointerleave = q(".act").onpointercancel = stop; }],
+  [() => h2("Топ-5 моего года с тобой") + `<ol></ol>` + btn("Открыть следующее"),
+   () => { let n = TOP.length; q(".act").onclick = () => { n--; const li = document.createElement("li");
+     li.value = n + 1; li.textContent = TOP[n]; q("ol").prepend(li); if (!n) { q(".act").remove(); hearts(30); } }; }],
+  [() => h2("Ты меня любишь?") + btn("Да ❤️") + `<button class="btn no">Нет</button>` + OUT,
+   () => { q(".act").onclick = () => { out("Я так и знал! И я тебя 💞"); hearts(50); };
+     q(".no").onclick = q(".no").onpointerenter = () => q(".no").style.translate = `${Math.random() * 200 - 100}px ${Math.random() * 120 - 40}px`; }],
+  [() => h2("И самое главное") + `<button class="emoji act" aria-label="Открыть письмо">💌</button>` + OUT,
+   () => q(".act").onclick = () => { out(LETTER); hearts(50); }],
+  [() => h2("Твоя награда") + `<button class="emoji act" aria-label="Открыть сундук">🎁</button>` + OUT,
+   () => q(".act").onclick = () => {
+     const box = q(".act");
+     box.disabled = true;
+     out("Открываем...");
+     const frames = Array.from({length:21}, (_, i) => ({
+       transform: i === 20 ? "scale(1.8)" : `rotate(${(i % 2 ? 1 : -1) * i}deg) scale(${1 + i / 40})`
+     }));
+     box.animate(frames, {duration:2000, fill:"forwards"}).onfinish = () => {
+       if (!box.isConnected) return;
+       const flash = document.createElement("div");
+       flash.className = "flash";
+       document.body.append(flash);
+       flash.animate([{opacity:1},{opacity:0}], 900).onfinish = () => flash.remove();
+       box.outerHTML = `<div class="loot"><b>★ ЛЕГЕНДАРНАЯ НАГРАДА ★</b>
+         <div class="pic"><img src="${BEST}" alt="Лучшее фото года" onerror="this.remove()"></div>
+         <span>Лучшее фото года</span></div>`;
+       q(".loot").animate([
+         {transform:"scale(0) rotateY(720deg)"},
+         {transform:"scale(1.12) rotateY(0)", offset:.75},
+         {transform:"scale(1) rotateY(0)"}
+       ], {duration:1100, easing:"ease-out"});
+       out("Шанс выпадения 0,01%. Тебе повезло, а мне ещё больше 💛");
+       hearts(60);
+     };
+   }]
+];
+SLIDES.forEach(() => $("bars").append(document.createElement("i")));
+[...$("bars").children].forEach(bar => bar.append(document.createElement("b")));
+
+function show(n) {
+  current = Math.max(0, Math.min(n, SLIDES.length - 1));
+  const last = current === SLIDES.length - 1;
+  $("slide").innerHTML = SLIDES[current][0]();
+  SLIDES[current][1]();
+  [...$("bars").children].forEach((bar, i) =>
+    bar.className = i <= current ? "done" : "");
+  $("prev").disabled = current === 0;
+  $("next").textContent = last ? "Сначала" : "Дальше";
+  hearts(3 + Math.floor(Math.random() * 4));
+}
+$("prev").onclick = () => show(current - 1);
+$("next").onclick = () => show(current === SLIDES.length - 1 ? 0 : current + 1);
+$("bars").addEventListener("animationend", () => show(current + 1));
+
+function hearts(n) {
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = "❤";
+    h.style.left = Math.random() * 95 + "vw";
+    h.style.fontSize = 14 + Math.random() * 22 + "px";
+    h.style.animationDuration = 3 + Math.random() * 4 + "s";
+    h.style.animationDelay = Math.random() * 2 + "s";
+    h.onanimationend = () => h.remove();
+    document.body.append(h);
+  }
+}
+
+async function decrypt(pass) {
+  const res = await fetch("gift.enc", {cache: "no-store"});
+  if (!res.ok) throw new Error("nofile");
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: buf.slice(0, 16), iterations: 600000, hash: "SHA-256"},
+    base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(16, 28)}, key, buf.slice(28));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function login() {
+  $("error").textContent = "Открываю...";
+  let data;
+  try {
+    data = await decrypt($("pass").value.trim());
+  } catch (e) {
+    $("error").textContent = e.message === "nofile" ? "Не найден файл gift.enc" : "Не та фраза, попробуй ещё раз 🙂";
+    return;
+  }
+  $("error").textContent = "";
+  LETTER = data.letter;
+  BEST = data.best;
+  TOP.splice(0, TOP.length, ...data.top);
+  PHOTOS.splice(0, PHOTOS.length, ...data.captions.map(([cap, text], i) => [data.photos[i], cap, text]));
+  $("title").textContent = data.title;
+  START = parseStart(data.start || START_FALLBACK);
+  SINCE = START.label;
+  days = calcDays();
+  $("intro").style.display = "none";
+  $("content").style.display = "flex";
+  show(0);
+  hearts(40);
+}
+$("open").onclick = login;
+$("pass").onkeydown = e => { if (e.key === "Enter") login(); };
+</script>
+</body>
+</html>
